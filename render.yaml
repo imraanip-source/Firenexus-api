@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: finylenexus-api
+    env: node
+    plan: free
+    region: frankfurt
+    buildCommand: "npm ci"
+    startCommand: "npm start"
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: API_BASE
+        value: https://api.finylimageai.co.za
+      - key: CITY_BASE
+        value: https://city.finylimageai.co.za
+      - key: WEBSITE_BASE
+        value: https://finylimageai.co.za
+      - key: JWT_ISS
+        value: https://api.finylimageai.co.za
+      - key: JWT_AUD
+        value: https://city.finylimageai.co.za
+      - key: JWT_TTL_SECONDS
+        value: 45
+      - key: JWT_ACCESS_SECONDS
+        value: 3600
+      # Add PRIVATE_KEY_B64 and PUBLIC_KEY_B64 in Render dashboard
